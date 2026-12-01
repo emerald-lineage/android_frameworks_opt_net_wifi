@@ -222,6 +222,13 @@ cc_library_shared {
     name: "libwifi-hal",
     proprietary: true,
     compile_multilib: "first",
+    // emerald (задача 55): vendor-путь /vendor/lib64/libwifi-hal.so отдан стоковой MTK-библиотеке
+    // (блоб из OS3.0.305.0.WNFMIXM, 356 784 Б): только она умеет включать WMT-функцию WIFI и
+    // поднимать wlan0. Платформенная копия — заглушка на 33 552 Б. Модуль собирается только для
+    // vendor (proprietary), его потребители — wifi-сервис и APEX com.android.hardware.wifi, оба
+    // выключены (hardware/interfaces/wifi), поэтому модуль выключен целиком; правило установки
+    // пишется даже без PRODUCT_PACKAGES (docs/workflow.md:286).
+    enabled: false,
     defaults: [
         "libwifi_hal_cflags_defaults",
         "libwifi_hal_vendor_deps_defaults", // shared_libs used by libwifi-hal-<vendor>

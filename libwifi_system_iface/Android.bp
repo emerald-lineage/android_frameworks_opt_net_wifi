@@ -32,8 +32,12 @@ wifi_system_iface_cflags = [
 // ============================================================
 cc_library {
     name: "libwifi-system-iface",
-    vendor_available: true,
     product_available: true,
+    // emerald (задача 55): vendor-вариант нужен был только wifi-сервисам, которые теперь стоковые
+    // (AIDL V3, блоб). Системный и product-варианты остаются: их используют wificond и framework.
+    // Убираем именно vendor-выход (vendor_available: false), иначе kati встанет на дубле
+    // /vendor/lib64/libwifi-system-iface.so (docs/workflow.md:286).
+    vendor_available: false,
     cflags: wifi_system_iface_cflags,
     local_include_dirs: ["include"],
     export_include_dirs: ["include"],
